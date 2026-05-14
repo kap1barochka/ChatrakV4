@@ -1,0 +1,108 @@
+/* ==========================================================
+   COMMON.CSS — общие стили всего сайта
+   Здесь собраны повторяющиеся элементы: карточки, формы,
+   состояния загрузки/ошибки и удобные классы для JS.
+   Это уменьшает дублирование в CSS и облегчает поддержку.
+========================================================== */
+
+:root {
+    --surface: #fff;
+    --surface-soft: #fcf9f2;
+    --text-muted: #756654;
+    --danger: #d9534f;
+    --success: #2f8f46;
+    --shadow-soft: 0 1.2rem 3rem rgba(55, 41, 41, .10);
+    --focus-ring: 0 0 0 .35rem rgba(127, 88, 21, .16);
+}
+
+/* Общая читаемость: пользовательский текст не должен автоматически становиться Capitalized. */
+input,
+textarea,
+select,
+.user-text,
+.form-message,
+.empty-state,
+.error-message,
+.success-message {
+    text-transform: none !important;
+}
+
+/* Единый фокус для кнопок и полей — важно для доступности и удобства с клавиатуры. */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+.btn:focus-visible {
+    outline: none !important;
+    box-shadow: var(--focus-ring) !important;
+}
+
+/* Переиспользуемые состояния для пустых списков, ошибок и успешных действий. */
+.empty-state,
+.error-message,
+.success-message,
+.form-message {
+    width: 100%;
+    padding: 1.2rem 1.4rem;
+    border-radius: 1.4rem;
+    font-size: 1.45rem;
+    line-height: 1.5;
+    text-align: center;
+}
+
+.empty-state {
+    border: 1px dashed rgba(127, 88, 21, .35);
+    color: var(--text-muted);
+    background: rgba(252, 249, 242, .9);
+}
+
+.error-message,
+.field-error {
+    color: var(--danger);
+}
+
+.error-message {
+    border: 1px solid rgba(217, 83, 79, .30);
+    background: rgba(217, 83, 79, .08);
+}
+
+.success-message {
+    color: var(--success);
+    border: 1px solid rgba(47, 143, 70, .28);
+    background: rgba(47, 143, 70, .08);
+}
+
+.field-error {
+    display: block;
+    margin: -.2rem 0 .8rem;
+    font-size: 1.25rem;
+    line-height: 1.35;
+    text-align: left;
+}
+
+.input-error,
+.auth-input.input-error,
+.book form .box.input-error,
+.checkout-box .auth-input.input-error {
+    border-color: var(--danger) !important;
+    box-shadow: 0 0 0 .28rem rgba(217, 83, 79, .12) !important;
+}
+
+/* Общий стиль для карточек, чтобы страницы выглядели цельно. */
+.common-card {
+    background: var(--surface);
+    border: var(--border);
+    border-radius: 2rem;
+    box-shadow: var(--shadow-soft);
+}
+
+/* Уменьшаем лишнюю анимацию для пользователей, которые отключили motion в системе. */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+    }
+}
